@@ -7,7 +7,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'https://port-0-linus-todo-mongo-backend3-mfr50diwc96f90be.sel3.cloudtype.app',
+        target: 'https://port-0-linus-todo-mongo-backend-mfr8wmcdb32db5a7.sel3.cloudtype.app',
         changeOrigin: true,
         secure: true,
         rewrite: (path) => path.replace(/^\/api/, '/api')
