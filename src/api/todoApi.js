@@ -6,10 +6,25 @@ const apiCall = async (url, options = {}) => {
     const response = await fetch(url, {
       headers: {
         'Content-Type': 'application/json',
+        'Accept': 'application/json',
         ...options.headers,
       },
+      mode: 'cors',
+      credentials: 'omit',
       ...options,
     });
+
+    if (!response.ok) {
+      if (response.status === 403) {
+        throw new Error('접근이 거부되었습니다. CORS 정책을 확인해주세요.');
+      }
+      if (response.status === 404) {
+        throw new Error('API 엔드포인트를 찾을 수 없습니다.');
+      }
+      if (response.status >= 500) {
+        throw new Error('서버 오류가 발생했습니다.');
+      }
+    }
 
     const data = await response.json();
 
